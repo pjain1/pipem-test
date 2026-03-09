@@ -1,0 +1,49 @@
+# Visit https://docs.rilldata.com/reference/project-files to learn more about Rill project files.
+
+title: model_1_dashboard
+model: model_1
+timeseries: "time"
+measures:
+  - label: Total records
+    expression: count(*)
+    name: total_records
+    description: Total number of records present
+    format_preset: humanize
+    valid_percent_of_total: true
+  - label: Total profit
+    expression: sum(profit)
+    name: total_profit
+    description: Profits
+    format_preset: humanize
+    valid_percent_of_total: true
+dimensions:
+  - name: product_name
+    label: Product_name
+    column: product_name
+    description: ""
+  - name: product_id
+    label: Product_id
+    column: product_id
+    description: ""
+  - name: tags
+    label: Tags
+    column: tags
+    description: ""
+    unnest: true
+  - name: labels
+    label: Labels
+    column: labels
+    description: ""
+    unnest: true
+available_time_zones:
+  - America/Los_Angeles
+  - America/Chicago
+  - America/New_York
+  - Europe/London
+  - Europe/Paris
+  - Asia/Jerusalem
+  - Europe/Moscow
+  - Asia/Kolkata
+  - Asia/Shanghai
+  - Asia/Tokyo
+  - Australia/Sydney

@@ -1,0 +1,10 @@
+compiler: rill-beta
+rill_version: 
+
+name: pipemetrics
+
+mock_users: 
+- email: eric@rilldata.com
+- email: john@gmail.com
+- email: parag.jain@rilldata.com
+- email: paragjain16@gmail.com

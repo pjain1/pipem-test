@@ -1,0 +1,83 @@
+# Visit https://docs.rilldata.com/references/project-files to learn more about Rill project files.
+
+display_name: "model_dashboard 2"
+model: "model"
+default_time_range: ""
+smallest_time_grain: ""
+timeseries: "__time"
+measures:
+  - label: Total records
+    expression: count(*)
+    description: Total number of records present
+    format_preset: humanize
+    name: tr
+  - label: "Bytes Ingresed"
+    expression: "sum(value) FILTER (where metric = 'input/bytes')"
+    description: "bytes ingresed"
+    format_preset: humanize
+  - label: "Bytes Egressed"
+    expression: "sum(value) FILTER (where metric = 'output/bytes')"
+    description: "bytes ingresed"
+    format_preset: humanize
+  - label: "Events Droped"
+    expression: "sum(value) FILTER (where metric IN ('dropped/events'))"
+    description: "bytes ingresed"
+    format_preset: humanize
+  - label: "Events Consumed"
+    expression: "sum(value) FILTER (where metric IN ('input/events'))"
+    description: "bytes ingresed"
+    format_preset: humanize
+  - label: "Events Produced"
+    expression: "sum(value) FILTER (where metric IN ('output/events'))"
+    description: "bytes ingresed"
+    format_preset: humanize
+  - label: "Aggregated Events"
+    expression: "sum(value) FILTER (where metric IN ('aggregated/events'))"
+    description: "bytes ingresed"
+    format_preset: humanize
+dimensions:
+  - label: Feed
+    property: _feed
+    description: ""
+  - label: Host
+    property: host
+    description: ""
+  - label: Interval
+    property: interval
+    description: ""
+  - label: Metric
+    property: metric
+    description: ""
+  - label: Namespace
+    property: namespace
+    description: ""
+  - label: Pipe
+    property: pipe
+    description: ""
+  - label: Pipeline
+    property: pipeline
+    description: ""
+  - label: Service
+    property: service
+    description: ""
+  - label: Run_id
+    property: run_id
+    description: ""
+  - label: Job_id
+    property: job_id
+    description: ""
+  - label: Job_name
+    property: job_name
+    description: ""
+  - label: Billable
+    property: billable
+    description: ""
+  - label: Organization
+    property: organization
+    description: ""
+  - label: Job_type
+    property: job_type
+    description: ""
+security:
+  access: "'{{ .user.domain }}' = 'rilldata.com' OR '{{ .user.domain }}' = 'gmail.com' OR '{{ .user.domain }}' = 'yahoo.com'"
+  row_filter: "namespace IN (SELECT namespace FROM mappings WHERE email = '{{ .user.email }}' )"
